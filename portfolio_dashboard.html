@@ -63,7 +63,7 @@ footer{text-align:center;font-size:12px;color:var(--text-secondary);padding:20px
 
 <section class="section">
   <div class="section-head"><h2>Model Comparison</h2><span class="tag">Nested F-tests + AIC</span></div>
-  <p class="section-desc">Each model adds a conceptually distinct group of predictors. Both R² and AIC improve at every stage, and each step is a statistically significant improvement over the last.</p>
+  <p class="section-desc">Each model adds a conceptually distinct group of predictors. Both R² and AIC improve at every stage, and each step is a statistically significant improvement over the last. Model 1 and Model 3's R²/AIC are stated directly in the report; Model 2's R² wasn't reported in the text, so it was recomputed here by refitting the same model on the same 1,371-row sample — the recomputed Model 1 and Model 3 numbers matched the report exactly, which is the check that this number is reliable.</p>
   <div class="grid-2">
     <div class="card">
       <h3>AIC by model (lower is better)</h3>
@@ -75,7 +75,7 @@ footer{text-align:center;font-size:12px;color:var(--text-secondary);padding:20px
         <thead><tr><th>Model</th><th>Adds</th><th>R²</th><th>AIC</th><th>vs. previous</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Demographics</td><td>0.019</td><td>3,489</td><td>—</td></tr>
-          <tr><td>2</td><td>+ Socioeconomic, education</td><td>—</td><td>3,468</td><td>F(9,1351)=4.41, p&lt;0.001</td></tr>
+          <tr><td>2</td><td>+ Socioeconomic, education</td><td>0.047</td><td>3,468</td><td>F(9,1351)=4.41, p&lt;0.001</td></tr>
           <tr><td>3</td><td>+ School attitude, mental health</td><td><b>0.052</b></td><td><b>3,464.5</b></td><td>F(2,1349)=3.56, p=0.029</td></tr>
         </tbody>
       </table>
