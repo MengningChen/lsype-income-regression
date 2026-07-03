@@ -102,13 +102,20 @@ footer{text-align:center;font-size:12px;color:var(--text-secondary);padding:20px
 <section class="section">
   <div class="section-head"><h2>Key Findings (Full Model)</h2><span class="tag">N = 1,371, controlling for all predictors</span></div>
   <p class="section-desc">Effect sizes from the plain-language summary in the report — these come from the full regression model, so each is "holding the other factors constant," unlike the raw scatter plots above.</p>
-  <div class="card">
-    <div class="finding"><b>Degree attainment</b> — +22% income vs. no degree <span class="badge sig">p &lt; 0.001</span></div>
-    <div class="finding"><b>Sex</b> — women earned 10.6% less than otherwise-similar men <span class="badge sig">p = 0.017</span></div>
-    <div class="finding"><b>School attitude</b> — +9.9% per 10-point increase <span class="badge sig">p = 0.013</span></div>
-    <div class="finding"><b>Household income at 14</b> — +2% per £10k <span class="badge sig">p = 0.013</span></div>
-    <div class="finding"><b>Ethnicity: Indian</b> — significantly higher than White reference <span class="badge sig">p = 0.006</span></div>
-    <div class="finding"><b>Mental health (age 15)</b> — no significant individual effect <span class="badge ns">p = 0.607</span></div>
+  <div class="grid-2">
+    <div class="card">
+      <div class="finding"><b>Degree attainment</b> — +22% income vs. no degree <span class="badge sig">p &lt; 0.001</span></div>
+      <div class="finding"><b>Sex</b> — women earned 10.6% less than otherwise-similar men <span class="badge sig">p = 0.017</span></div>
+      <div class="finding"><b>School attitude</b> — +9.9% per 10-point increase <span class="badge sig">p = 0.013</span></div>
+      <div class="finding"><b>Household income at 14</b> — +2% per £10k <span class="badge sig">p = 0.013</span></div>
+      <div class="finding"><b>Ethnicity: Indian</b> — significantly higher than White reference <span class="badge sig">p = 0.006</span></div>
+      <div class="finding"><b>Mental health (age 15)</b> — no significant individual effect <span class="badge ns">p = 0.607</span></div>
+    </div>
+    <div class="card">
+      <h3>Log income spread by group (unadjusted)</h3>
+      <canvas id="groupBoxChart"></canvas>
+      <p class="note">Boxes show the 25th–75th percentile range of raw log income for each group, with the median marked — a categorical variable doesn't fit a scatter+line, so this is the closer equivalent of the boxplots the original R script produces. These are two-group comparisons only (not adjusted for other factors), so the gap looks a bit smaller than the model's controlled effect above.</p>
+    </div>
   </div>
 </section>
 
@@ -189,6 +196,40 @@ const SCATTER_DATA = {"school": [[38.0, 11.628], [38.0, 9.094], [27.0, 9.882], [
 
 scatterWithFit('schoolScatter', SCATTER_DATA.school, SCATTER_DATA.school_slope, SCATTER_DATA.school_intercept, 'Attitude to school score (age 14)', '#2f5fa8');
 scatterWithFit('hhScatter', SCATTER_DATA.hh, SCATTER_DATA.hh_slope_per_k, SCATTER_DATA.hh_intercept, 'Household income at 14 (£, thousands)', '#3f9e6d');
+
+// Real quartile summaries of log income by group, computed from data/net_annual_group.csv
+new Chart(document.getElementById('groupBoxChart'), {
+  type: 'bar',
+  data: {
+    labels: ['No degree (n=1,063)', 'Degree (n=1,663)', 'Male (n=1,836)', 'Female (n=2,365)'],
+    datasets: [
+      {
+        label: 'IQR (25th–75th percentile)',
+        data: [[6.745, 7.406], [7.090, 7.530], [6.908, 7.531], [6.837, 7.417]],
+        backgroundColor: ['#c8d6e8', '#2f5fa8', '#cdeadb', '#3f9e6d'],
+        borderRadius: 4,
+        barPercentage: 0.5,
+      },
+      {
+        type: 'scatter',
+        label: 'Median',
+        data: [
+          {x: 0, y: 7.119}, {x: 1, y: 7.313}, {x: 2, y: 7.244}, {x: 3, y: 7.170}
+        ],
+        backgroundColor: '#c0455a',
+        pointStyle: 'line',
+        pointRadius: 14,
+        borderWidth: 3,
+        borderColor: '#c0455a',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { display: true, labels: { boxWidth: 12, font: { size: 10 } } } },
+    scales: { y: { title: { display: true, text: 'Log net income at 25' } } }
+  }
+});
 </script>
 </body>
 </html>
